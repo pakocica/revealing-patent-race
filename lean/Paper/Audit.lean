@@ -1,0 +1,60 @@
+-- Axioms of every front theorem of the `Paper` library. Not imported by `Paper.lean`.
+-- Run after `lake build Paper`: `lake env lean Paper/Audit.lean`.
+-- Every line should end in `[propext, Classical.choice, Quot.sound]`.
+import Paper
+
+#print axioms Paper.C1
+#print axioms Paper.C2
+#print axioms Paper.C3
+#print axioms Paper.C4
+#print axioms Paper.C5
+#print axioms Paper.C6
+#print axioms Paper.lemma_F_3
+#print axioms Paper.proposition_1
+#print axioms Paper.proposition_2
+#print axioms Paper.proposition_3
+#print axioms Paper.proposition_4
+#print axioms Paper.proposition_5
+#print axioms Paper.proposition_6
+#print axioms Paper.proposition_7
+#print axioms Paper.proposition_9
+#print axioms Paper.proposition_10
+#print axioms Paper.proposition_11
+#print axioms Paper.lemma_1
+#print axioms Paper.lemma_A_1
+#print axioms Paper.lemma_A_2
+#print axioms Paper.lemma_A_3
+#print axioms Paper.lemma_A_4
+#print axioms Paper.lemma_B_1
+#print axioms Paper.lemma_D_1
+#print axioms Paper.lemma_D_2
+#print axioms Paper.lemma_D_3
+#print axioms Paper.lemma_D_4
+#print axioms Paper.lemma_D_5
+#print axioms Paper.lemma_D_6
+#print axioms Paper.lemma_E_1
+#print axioms Paper.lemma_F_2
+#print axioms Paper.lemma_SB_1
+#print axioms Paper.lemma_SD_1
+#print axioms Paper.lemma_SD_2
+#print axioms Paper.lemma_SD_3
+#print axioms Paper.lemma_SD_4
+#print axioms Paper.lemma_SD_5
+#print axioms Paper.lemma_SD_6
+#print axioms Paper.lemma_SD_7
+#print axioms Paper.lemma_SE_1
+#print axioms Paper.lemma_SE_2
+#print axioms Paper.lemma_SE_3
+#print axioms Paper.lemma_SE_4
+#print axioms Paper.lemma_SE_5
+#print axioms Paper.lemma_SE_6
+#print axioms Paper.lemma_SE_7
+#print axioms Paper.lemma_SE_8
+#print axioms Paper.lemma_SE_9
+#print axioms Paper.lemma_SE_10
+#print axioms Paper.proposition_8
+#print axioms Paper.proposition_12
+#print axioms Paper.lemma_F_1
+#print axioms Paper.Claims.proposition_5_footnote
+#print axioms Paper.Claims.efforts_after_revelation
+#print axioms Paper.Claims.welfare_effort_comparisons
