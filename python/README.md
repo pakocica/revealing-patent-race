@@ -62,6 +62,7 @@ a check in 40-digit arithmetic (about 1 minute).
 | `check_claims.py`, `make_tables.py`, `compare_with_paper.py` | the three scripts described above |
 | `paper_tables/` | the data files of the paper's figures; `typed_*.txt` hold the numbers typed into the figure source |
 | `output/` | the reports and tables of one complete run |
+| `GUIDE.pdf` | this README as a PDF, followed by the two reports of `output/` |
 | `tests/` | tests against values that do not depend on this code, and against second methods; two optional scripts that measure the accuracy (`accuracy.py`, and `high_precision.py` in 40-digit arithmetic) |
 
 A short example:
@@ -87,9 +88,9 @@ there is one.
 | rho | `rho` | rho | research difficulty a r / v |
 | e11, e10, e01, e00 | `e11`, `e10`, `e01`, `e00` (fields of `complete_information.equilibrium(rho)`) | e^{kl}_C | efforts under complete information; k own, l rival's breakthroughs |
 | E1(p), E0(p) | `PrivateInformation.efforts(p)` | E^1_S, E^0_S | efforts under private information at belief p, with and without a breakthrough |
-| p* | `PrivateInformation.p_star` | p*_S | critical belief under private information |
+| p\* | `PrivateInformation.p_star` | p\*_S | critical belief under private information |
 | E1A(p), E1B(p), E0B(p) | `RevealedBreakthrough.efforts(p)` | E^{1,A}_A, E^{1,B}_A, E^{0,B}_A | efforts when firm A's breakthrough is public |
-| p*_BA | `RevealedBreakthrough.p_star` | p^{B*}_A | critical belief in that game |
+| p\*_BA | `RevealedBreakthrough.p_star` | p^{B\*}_A | critical belief in that game |
 | V1, V0, V1A, ... | `.values(p)` | V | values; with a = v = 1, V1 = 1 - E1, V0 = 1 - E1 - E0, and so on |
 | D(p) | `OptionalRevelation.gain_from_revealing(p)` | D(p) | gain from revealing, V1A(p) - V1(p) |
 | rho_N, rho_I | `threshold_no_revelation()`, `threshold_instant_revelation()` | rho_N, rho_I | thresholds of Proposition 8 |
@@ -112,23 +113,23 @@ statement; the third gives the rows of `output/claims_report.txt` that check it.
 | Proposition 1 and the footnote before it (Section 3) | e01_C < e00_C, e10_C < e11_C, e01_C < e10_C | `complete_information.equilibrium` | 1-3 |
 | Lemmas D.1, D.2, D.4 (Appendix D) | the critical point under private information lies in the admissible set; one stable eigenvalue; signs of the stable eigenvector | `private_information.critical_point`, `private_information.jacobian`, `stable_manifold.stable_direction` | 4-6 |
 | Proposition 3 (Section 5) | the belief and E1 increase over time, E0 decreases, E0 < E1 | `PrivateInformation.efforts`, `.slopes`, `.belief_speed` | 7-10 |
-| Lemmas E.1, SE.1, SE.7; e1A* > 20/39 in step (C4); p_dagger in the proof of Lemma F.3(i) | the critical point when firm A's breakthrough is public (0 < e0B* < e1B*, so 0 < p*_BA < 1; 1/2 < e1A* < e1B*; e1B* + e0B* < 1) | `revealed_breakthrough.critical_point`, `revealed_breakthrough.jacobian` | 11-14 |
+| Lemmas E.1, SE.1, SE.7; e1A\* > 20/39 in step (C4); p_dagger in the proof of Lemma F.3(i) | the critical point when firm A's breakthrough is public (0 < e0B\* < e1B\*, so 0 < p\*_BA < 1; 1/2 < e1A\* < e1B\*; e1B\* + e0B\* < 1) | `revealed_breakthrough.critical_point`, `revealed_breakthrough.jacobian` | 11-14 |
 | Proposition 5 and its footnote (Section 6); "(E0B)' < 0 globally" in Supplementary Appendix SE | the belief, E1A and E1B increase over time; E0B decreases in the belief; E0B < E1B | `RevealedBreakthrough.efforts`, `.slopes`, `.belief_speed` | 15-19 |
 | Proposition 6 and equation (35) | E1A < E1B; firm A's value given that B has a breakthrough is below V1B | `RevealedBreakthrough.efforts`, `.value_of_a_against_successful_b` | 20-21 |
 | Proposition 9 and Appendix E | V1B(p) > v11_C | `RevealedBreakthrough.values`, `complete_information.equilibrium` | 22 |
 | Proposition 7 (Section 6; used again at the end of Section 7.4) | comparison of the two critical points | the two `critical_point` functions | 23-26 |
-| Section 7, text before Figure 2 | E0B_A(p) < E0_S(p) and E1B_A(p) > E1_S(p) on [0, p*) | `PrivateInformation.efforts`, `RevealedBreakthrough.efforts` | 27-28 (29-30: the rest of the range drawn in Figure 2) |
+| Section 7, text before Figure 2 | E0B_A(p) < E0_S(p) and E1B_A(p) > E1_S(p) on [0, p\*) | `PrivateInformation.efforts`, `RevealedBreakthrough.efforts` | 27-28 (29-30: the rest of the range drawn in Figure 2) |
 | Proposition 8; Lemma F.1; step (C1) | rho_N is about 0.1113, rho_I about 0.1706, rho_N < rho_I; signs of D(0) and of the left-hand side of (13) | `threshold_no_revelation`, `threshold_instant_revelation`, `OptionalRevelation.gain_from_revealing`, `.instant_condition` | 31-39 |
 | Proposition 11, equation (14) | e0_I lies in (0, V1A(0)) | `OptionalRevelation.instant_effort` | 40 |
-| Proposition 10; Lemma F.1(i), (ii); Proposition 12(i) | the sign of D on [0, p*]; the zero p_bar of D; p_bar < 1/8; p_bar < p* | `OptionalRevelation.gain_from_revealing`, `.zeros_of_gain` | 41-44 |
-| step (C2) | D < 0 on [p*_BA, p*]; D' < 0 and a second inequality at the zeros of D; D < 0 on [1/8, p*] | `OptionalRevelation.gain_from_revealing`, `.gain_slope` | 45-48 |
+| Proposition 10; Lemma F.1(i), (ii); Proposition 12(i) | the sign of D on [0, p\*]; the zero p_bar of D; p_bar < 1/8; p_bar < p\* | `OptionalRevelation.gain_from_revealing`, `.zeros_of_gain` | 41-44 |
+| step (C2) | D < 0 on [p\*_BA, p\*]; D' < 0 and a second inequality at the zeros of D; D < 0 on [1/8, p\*] | `OptionalRevelation.gain_from_revealing`, `.gain_slope` | 45-48 |
 | Section 7.2, "our computations indicate" after Proposition 11 | see "Definitions" below | `OptionalRevelation.value_of_never_revealing_against_instant` and the efforts at belief 0 | 49-52 |
 | step (C3); strategic substitutes (Section 7.3) | V1B - V_bar > 0 | `OptionalRevelation.substitutes_gap` | 53 |
 | step (C4) | Phi > 0 on (0, 19/20] for rho < rho_I | `OptionalRevelation.rest_point_function` | 54 |
 | Lemma F.3(ii), (iii); Proposition 12(ii); Lemma 1 | the solution of (36) reaches p = 0 with G_M > 0, G_M < E0_M - p E1A and V1B > V_bar; G_M decreases | `MixedRevelation`, `OptionalRevelation.mixing_point` | 55-58 |
 | Section 7.4, first paragraph | T increases in rho and tends to 0 at rho_N; the hazard rate tends to the innovation rate at rho_I | `MixedRevelation.deadline`, `.hazard` | 59-61 |
 | Section 7.4, probability of revelation | increasing in rho, tends to 0 at rho_N and to 1 at rho_I | `MixedRevelation.probability_either_reveals` (rows 65-67: `.probability_one_reveals`) | 62-67 |
-| step (C6); Lemma F.3(i), (iv) | sign of D(p*) and of D for rho >= 1.455; rest points are sources; no mixing phase for rho >= rho_I | `OptionalRevelation.gain_from_revealing`, `.zeros_of_rest_point_function`, `.mixing_jacobian`, `MixedRevelation.exit_belief` | 68-74 |
+| step (C6); Lemma F.3(i), (iv) | sign of D(p\*) and of D for rho >= 1.455; rest points are sources; no mixing phase for rho >= rho_I | `OptionalRevelation.gain_from_revealing`, `.zeros_of_rest_point_function`, `.mixing_jacobian`, `MixedRevelation.exit_belief` | 68-74 |
 | Section 7.4, Figure 5 | optional revelation is weakly better than complete and than private information on both criteria (rows 75-78); the setting with the highest joint profits is the one with the shortest expected time to patent (row 79) | `welfare.welfare` | 75-79 |
 | Section 7.4 | private information slows the race before the first breakthrough and speeds it up after it | `complete_information.equilibrium`, `PrivateInformation.efforts` | 80-83 |
 | Section 7.4 | for rho below about 0.19 the race is faster under private information | `welfare.welfare` | 84 |
@@ -202,7 +203,7 @@ finds otherwise). The equilibrium efforts as functions of the belief are the
 stable manifold of the critical point. Along it the belief is monotone in
 time, so the code integrates the efforts in the belief, dE/dp = F / F_p,
 which is the form (S17) of the paper. The integration starts at the belief
-p* - 1e-6 (and p* + 1e-6 for the branch above the critical belief) on the
+p\* - 1e-6 (and p\* + 1e-6 for the branch above the critical belief) on the
 tangent line given by the stable eigenvector and runs away from the critical
 point, down to p = 0 and up to p = 0.999. In this direction the manifold
 attracts neighbouring solutions, so the error of the start (about 1e-12)
@@ -227,7 +228,7 @@ the left-hand side of condition (13); both are found with Brent's method on
 than the brackets (0.1113, 0.1114) and (0.1706, 0.1707) of the paper, so that
 finding the zeros inside those brackets is a test and not an assumption.
 
-**Mixed revelation.** The final belief p_bar is the zero of D on (0, p*_BA)
+**Mixed revelation.** The final belief p_bar is the zero of D on (0, p\*_BA)
 (Brent). Equation (36) is integrated backward in the belief from p_bar to 0,
 with the hazard rate from equation (21) and V_bar from the slope F / F_p of
 E1A. Time, the deadline T and the probabilities of revelation are then
@@ -281,7 +282,7 @@ about (error of the efforts) times rho divided by the distance to the
 critical belief. For rho up to 10 and the grids used here this is about
 1e-8 or less. The margins in `output/claims_report.txt` should be read against these
 accuracies; the smallest are 1.4e-8 (rows 21 and 22, at rho = 10) and 3.7e-8
-(row 69, at rho = 1.455, next to the point where D(p*) changes sign).
+(row 69, at rho = 1.455, next to the point where D(p\*) changes sign).
 
 ## Definitions used where the paper gives a quantity in words
 
@@ -338,7 +339,7 @@ accuracies; the smallest are 1.4e-8 (rows 21 and 22, at rho = 10) and 3.7e-8
   and E1B(0) - E1(0) decreases in rho, all for rho_N < rho < rho_I.
 * **"Private information slows the race before the first breakthrough and
   speeds it up after it"** (Section 7.4) is read as four comparisons of
-  efforts at every belief in [0, p*]: e00_C > E0(p) when neither firm has a
+  efforts at every belief in [0, p\*]: e00_C > E0(p) when neither firm has a
   breakthrough and e11_C > E1(p) when both have one, e10_C < E1(p) for the
   leader and e01_C < E0(p) for the laggard when one firm has one.
 * **"The information setting that yields the highest joint profits also
@@ -359,12 +360,12 @@ assistance. The grid check of each is the following.
 | Step | What the paper states | What the code checks | Rows |
 |---|---|---|---|
 | (C1) | D(0) < 0 for rho <= 0.1113 and > 0 for rho >= 0.1114; the left-hand side of (13) is positive for rho <= 0.1706 and negative for rho >= 0.1707; one sign change each | these four signs at every grid value of rho in the stated ranges; D(0) / (rho - rho_N) > 0 and LHS / (rho_I - rho) > 0 at every grid value, with rho_N and rho_I the computed zeros, which lie in the two brackets | 31-39 |
-| (C2) | for rho <= 0.1707: D < 0 on [p*_BA, p*]; at every zero p < p*_BA of D: D' < 0 and V1B > V1_S + (1 - p) V1_S'; for 0.1113 <= rho <= 0.1707: D < 0 on [1/8, p*] | exactly these inequalities, on 401 beliefs per interval; the zeros of D are located by a scan of 2001 beliefs and Brent's method | 45-48 |
+| (C2) | for rho <= 0.1707: D < 0 on [p\*_BA, p\*]; at every zero p < p\*_BA of D: D' < 0 and V1B > V1_S + (1 - p) V1_S'; for 0.1113 <= rho <= 0.1707: D < 0 on [1/8, p\*] | exactly these inequalities, on 401 beliefs per interval; the zeros of D are located by a scan of 2001 beliefs and Brent's method | 45-48 |
 | (C3) | V1B - V_bar > 0 for 0.1113 <= rho <= 0.1707 and p in [0, 1/8] | exactly this inequality | 53 |
-| (C4) | Phi > 0 on (0, 19/20] for rho < rho_I; e1A* > 20/39 | exactly these inequalities; Phi on 830 beliefs: 30 geometrically spaced from 1e-6 to p*_BA / 400 (Phi tends to 0 at p = 0 as rho rises to rho_I), then 400 equally spaced on (0, p*_BA] and 400 on (p*_BA, 19/20] | 54, 12, 13 |
+| (C4) | Phi > 0 on (0, 19/20] for rho < rho_I; e1A\* > 20/39 | exactly these inequalities; Phi on 830 beliefs: 30 geometrically spaced from 1e-6 to p\*_BA / 400 (Phi tends to 0 at p = 0 as rho rises to rho_I), then 400 equally spaced on (0, p\*_BA] and 400 on (p\*_BA, 19/20] | 54, 12, 13 |
 | (C5) | in words: one inequality under which the solution of (36) cannot reach the curve G_M = 0, and further inequalities under which G_M decreases along it | **not the inequalities of (C5)**, which the paper does not state, but the conclusions that the paper draws from them: Lemma F.3(ii) (the solution of (36) from p_bar exists on [0, p_bar] with G_M > 0, G_M < E0_M - p E1A and V1B > V_bar) and Lemma F.3(iii) (G_M decreases in the belief along the solution), for each of the 229 grid values of rho between rho_N and rho_I | 55-58 |
-| (C6), parts stated explicitly | for rho >= 0.1706 every rest point with a positive hazard rate is a source; D(p*) = 0 only for rho in (1.44, 1.455), where the rest point with hazard rate 0 is a source; D > 0 on [0, p*] for rho >= 1.455 | D(p*) < 0 for grid values up to 1.44, D > 0 on [0, p*] from 1.455 on, one sign change of D(p*) between them (at rho_x = 1.4548); at every zero of Phi in (0, 19/20], for every grid value rho >= 0.1706, the trace and the determinant of the Jacobian of the mixing dynamics are positive; the same at (p*, V0(p*)) for rho = rho_x | 68-73 |
-| (C6), barrier part | in words: inequalities that make explicit curves barriers, so that no path of the mixing phase ends at a zero of D below p* | **not the barrier inequalities**, which the paper does not state, but the conclusion, Lemma F.3(iv): for every grid value of rho in [rho_I, 1.5] and every zero of D in (0, p*), the solution of (36) started at that zero leaves the set where G_M > 0, G_M < E0_M - p E1A and V1B > V_bar at a positive belief, so it is not the mixing phase of an equilibrium. (It runs into the rest point of rows 71-72.) For rho >= 1.455, D has no zero. | 74 |
+| (C6), parts stated explicitly | for rho >= 0.1706 every rest point with a positive hazard rate is a source; D(p\*) = 0 only for rho in (1.44, 1.455), where the rest point with hazard rate 0 is a source; D > 0 on [0, p\*] for rho >= 1.455 | D(p\*) < 0 for grid values up to 1.44, D > 0 on [0, p\*] from 1.455 on, one sign change of D(p\*) between them (at rho_x = 1.4548); at every zero of Phi in (0, 19/20], for every grid value rho >= 0.1706, the trace and the determinant of the Jacobian of the mixing dynamics are positive; the same at (p\*, V0(p\*)) for rho = rho_x | 68-73 |
+| (C6), barrier part | in words: inequalities that make explicit curves barriers, so that no path of the mixing phase ends at a zero of D below p\* | **not the barrier inequalities**, which the paper does not state, but the conclusion, Lemma F.3(iv): for every grid value of rho in [rho_I, 1.5] and every zero of D in (0, p\*), the solution of (36) started at that zero leaves the set where G_M > 0, G_M < E0_M - p E1A and V1B > V_bar at a positive belief, so it is not the mixing phase of an equilibrium. (It runs into the rest point of rows 71-72.) For rho >= 1.455, D has no zero. | 74 |
 
 ## What the checks do not cover
 
