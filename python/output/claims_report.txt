@@ -1,0 +1,197 @@
+Numerical statements of "Revealing Private Information in a Patent Race"
+checked on a grid of the research difficulty rho (normalization a = v = 1)
+
+rho_N = 0.111348189   (zero of D(0))
+rho_I = 0.170608375   (zero of the left-hand side of condition (13))
+rho_x = 1.454803676   (zero of D(p*), step (C6))
+rho_c = 0.193276      (equal expected time under private and complete information)
+
+Grid of rho, 514 points in [0.001, 10] ("all rho" below):
+  0.001, 0.002, 0.005; 0.01 to 0.5 in steps of 0.0025; 60 log-spaced points from 0.5 to 10;
+  0.1113 to 0.1707 in steps of 0.0003; rho_N, rho_I and rho_x plus and minus
+  1e-3, 3e-4, 1e-4, 3e-5, 1e-5, 3e-6, 1e-6; 16 points from 1.44 to 1.455; and 0.1815, 0.1827, 1.4, 1.5.
+  229 of these points lie strictly between rho_N and rho_I.
+Beliefs: 401 equally spaced points on each interval named in a row; in row (C4) also
+  30 geometrically spaced points from 1e-06 to the first of them.
+p* is the critical belief under private information, p*_BA the critical belief when firm A's
+breakthrough is public, p_bar the belief at which the mixing phase ends.
+Margin: the amount by which the inequality holds where it is tightest (see the top of check_claims.py).
+
+No.  Result     Margin      at rho     at p    Points  Statement
+----------------------------------------------------------------------------------------------------------------------
+  1  PASS     3.63e-03          10                514  e01_C < e00_C
+                                                     [Proposition 1; all rho]
+  2  PASS     3.65e-03          10                514  e10_C < e11_C
+                                                     [Proposition 1; all rho]
+  3  PASS     1.30e-01       0.001                514  e01_C < e10_C
+                                                     [Section 3, footnote before Proposition 1; all rho]
+  4  PASS     1.02e-04          10                514  critical point: 0 < e0* < min(e1*, 1 - e1*) and p* < 1
+                                                     [Lemma D.1; all rho]
+  5  PASS     3.24e-01       0.001                514  Jacobian at the critical point: one negative eigenvalue, two with positive real part
+                                                     [Lemma D.2; all rho]
+  6  PASS     3.61e-03          10                514  stable eigenvector: dE1/dp > 0 > dE0/dp at the critical point
+                                                     [Lemma D.4; all rho]
+  7  PASS     3.25e-01       0.001   0.5753    205600  the belief increases over time: (dp/dt) / (p* - p) > 0
+                                                     [Proposition 3; all rho, p in [0, p*)]
+  8  PASS     3.63e-03          10   0.0000    206114  E1 increases over time: dE1/dp > 0
+                                                     [Proposition 3; all rho, p in [0, p*]]
+  9  PASS     3.61e-03          10   0.0000    206114  E0 decreases over time: dE0/dp < 0
+                                                     [Proposition 3; all rho, p in [0, p*]]
+ 10  PASS     4.91e-02       0.001   0.0000    206114  E0(p) < E1(p)
+                                                     [Proposition 3; all rho, p in [0, p*]]
+ 11  PASS     7.98e-05          10                514  critical point: 0 < e0B* < e1B* (so 0 < p*_BA < 1), 1/2 < e1A* < e1B* and e1B* + e0B* < 1
+                                                     [Lemmas E.1 and SE.7; all rho]
+ 12  PASS     1.38e-02       0.001                514  e1A* > 20/39
+                                                     [step (C4); all rho]
+ 13  PASS     3.89e-03          10                514  p*_BA < p_dagger < 19/20, with p_dagger = (1 - e1A*) / e1A*
+                                                     [proof of Lemma F.3(i); step (C4); all rho]
+ 14  PASS     3.68e-01       0.001                514  Jacobian at the critical point: one negative eigenvalue, three with positive real part
+                                                     [Lemma SE.1; all rho]
+ 15  PASS     3.68e-01       0.001   0.4644    205600  the belief increases over time: (dp/dt) / (p*_BA - p) > 0
+                                                     [Proposition 5; all rho, p in [0, p*_BA)]
+ 16  PASS     3.65e-03          10   0.0435    206114  E1A increases over time: dE1A/dp > 0
+                                                     [Proposition 5; all rho, p in [0, p*_BA]]
+ 17  PASS     1.18e-05          10   0.0000    206114  E1B increases over time: dE1B/dp > 0
+                                                     [Proposition 5; all rho, p in [0, p*_BA]]
+ 18  PASS     1.18e-05          10   0.0000    411714  E0B decreases in the belief: dE0B/dp < 0
+                                                     [footnote to Proposition 5; Supplementary Appendix SE; all rho, p in [0, 0.999]]
+ 19  PASS     2.93e-01       0.001   0.0000    411714  E0B(p) < E1B(p)
+                                                     [footnote to Proposition 5; all rho, p in [0, 0.999]]
+ 20  PASS     3.63e-06          10   0.9990    411714  E1A(p) < E1B(p), that is V1A > V1B
+                                                     [Proposition 6; all rho, p in [0, 0.999]]
+ 21  PASS     1.38e-08          10   0.9990    411714  firm A's value given that B has a breakthrough is below V1B
+                                                     [Proposition 6, equation (35); all rho, p in [0, 0.999]]
+ 22  PASS     1.39e-08          10   0.9990    411714  V1B(p) > v11_C (this contains the range [0, p*_BA] of Section 7)
+                                                     [Proposition 9; Appendix E; all rho, p in [0, 0.999]]
+ 23  PASS     3.46e-03          10                514  e1B* > e1*
+                                                     [Proposition 7; all rho]
+ 24  PASS     3.44e-03          10                514  e0B* < e0*
+                                                     [Proposition 7; all rho]
+ 25  PASS     1.42e-05          10                514  e1A* < e1*
+                                                     [Proposition 7; all rho]
+ 26  PASS     3.76e-03          10                514  p*_BA < p*
+                                                     [Proposition 7; all rho]
+ 27  PASS     3.44e-03          10   0.0473    205600  E0B_A(p) < E0_S(p)
+                                                     [Section 7.1, text before Figure 2; all rho, p in [0, p*)]
+ 28  PASS     3.46e-03          10   0.0473    205600  E1B_A(p) > E1_S(p)
+                                                     [Section 7.1, text before Figure 2; all rho, p in [0, p*)]
+ 29  PASS     3.63e-06          10   0.9990    206114  E0B_A(p) < E0_S(p)
+                                                     [range drawn in Figure 2, not claimed in the text; all rho, p in [p*, 0.999]]
+ 30  PASS     3.65e-06          10   0.9990    206114  E1B_A(p) > E1_S(p)
+                                                     [range drawn in Figure 2, not claimed in the text; all rho, p in [p*, 0.999]]
+ 31  PASS     4.82e-05   0.1113482                  1  0.1113 < rho_N < 0.1114
+                                                     [step (C1); Proposition 8; ]
+ 32  PASS     8.38e-06   0.1706084                  1  0.1706 < rho_I < 0.1707
+                                                     [step (C1); Proposition 8; ]
+ 33  PASS     5.93e-02                              1  rho_N < rho_I
+                                                     [Lemma F.1; ]
+ 34  PASS     2.14e-06      0.1113                 48  D(0) < 0
+                                                     [step (C1); rho <= 0.1113]
+ 35  PASS     1.14e-06          10                458  D(0) > 0
+                                                     [step (C1); rho >= 0.1114]
+ 36  PASS     3.40e-07      0.1706                279  left-hand side of (13) > 0
+                                                     [step (C1); rho <= 0.1706]
+ 37  PASS     3.71e-06      0.1707                229  left-hand side of (13) < 0
+                                                     [step (C1); rho >= 0.1707]
+ 38  PASS     1.15e-07          10                514  D(0) changes sign exactly once, at rho_N: D(0) / (rho - rho_N) > 0
+                                                     [step (C1); Lemma F.1; Proposition 8; all rho]
+ 39  PASS     1.28e-06          10                514  the left-hand side of (13) changes sign exactly once, at rho_I: LHS / (rho_I - rho) > 0
+                                                     [step (C1); Proposition 11; all rho]
+ 40  PASS     1.03e-04          10                514  0 < e0_I < V1A(0)
+                                                     [Proposition 11; all rho]
+ 41  PASS     4.71e-05   0.1113472   0.0013     20800  D(p) < 0
+                                                     [Lemma F.1(i); rho <= rho_N, p in (0, p*]]
+ 42  PASS     1.86e-02   0.1706074   0.4912     91829  D has one zero p_bar, with D > 0 below and D < 0 above: D(p) / (p_bar - p) > 0
+                                                     [Lemma F.1(ii); rho_N < rho < rho_I, p in [0, p*]]
+ 43  PASS     6.41e-02   0.1706074                229  p_bar < 1/8
+                                                     [Supplementary Appendix SF, proof of Lemma F.3(ii); rho_N < rho < rho_I]
+ 44  PASS     4.30e-01   0.1706074                229  p_bar < p*
+                                                     [Proposition 12(i); rho_N < rho < rho_I]
+ 45  PASS     6.97e-03      0.1707   0.3841    114686  D(p) < 0
+                                                     [step (C2); rho <= 0.1707, p in [p*_BA, p*]]
+ 46  PASS     2.98e-02      0.1707   0.0609       234  D'(p) < 0 at every zero p < p*_BA of D
+                                                     [step (C2); rho <= 0.1707]
+ 47  PASS     6.99e-03      0.1707   0.0609       234  V1B_A(p) > V1_S(p) + (1 - p) V1_S'(p) at every zero p < p*_BA of D
+                                                     [step (C2); rho <= 0.1707]
+ 48  PASS     1.81e-03      0.1707   0.1250     95839  D(p) < 0
+                                                     [step (C2); 0.1113 <= rho <= 0.1707, p in [1/8, p*]]
+ 49  PASS     1.90e-03   0.1706074                229  withholding is worth more against a rival that reveals at once than against a silent one
+                                                     [Section 7.2, after Proposition 11; rho_N < rho < rho_I]
+ 50  PASS     2.21e-02   0.1706064                228  revealing becomes more attractive as rho rises: D(0) increases in rho
+                                                     [Section 7.2, after Proposition 11; rho_N < rho < rho_I]
+ 51  PASS     2.65e-01   0.1706064                228  an unsuccessful rival cuts its effort proportionally more: E0B_A(0) / E0_S(0) decreases in rho
+                                                     [Section 7.2, after Proposition 11; rho_N < rho < rho_I]
+ 52  PASS     2.11e-01   0.1706064                228  the extra effort of a successful rival shrinks: E1B_A(0) - E1_S(0) decreases in rho
+                                                     [Section 7.2, after Proposition 11; rho_N < rho < rho_I]
+ 53  PASS     3.28e-02      0.1707   0.1250     95839  V1B(p) - V_bar(p) > 0 (strategic substitutes)
+                                                     [step (C3); 0.1113 <= rho <= 0.1707, p in [0, 1/8]]
+ 54  PASS     3.74e-07   0.1706074   0.0000    233230  Phi(p) > 0 (no rest point of the mixing dynamics)
+                                                     [step (C4); rho < rho_I, p in (0, 19/20]]
+ 55  PASS     2.39e-01   0.1706074   0.0609     91829  the solution of (36) from p_bar reaches p = 0 with G_M > 0
+                                                     [Lemma F.3(ii); Proposition 12(ii); rho_N < rho < rho_I, p in [0, p_bar]]
+ 56  PASS     7.25e-07   0.1706074   0.0000     91829  G_M < E0_M - p E1A along the solution (the belief increases)
+                                                     [Lemma F.3(ii); Lemma 1; rho_N < rho < rho_I, p in [0, p_bar]]
+ 57  PASS     3.50e-02   0.1706074   0.0609     91829  V1B - V_bar > 0 along the solution
+                                                     [Lemma F.3(ii); rho_N < rho < rho_I, p in [0, p_bar]]
+ 58  PASS     1.27e+00   0.1706074   0.0002     91600  G_M decreases in the belief along the solution, hence over time: difference quotients of G_M < 0
+                                                     [Lemma F.3(iii); Proposition 12(ii); rho_N < rho < rho_I, p in [0, p_bar]]
+ 59  PASS     1.84e+01   0.1113502                228  the deadline T increases in rho
+                                                     [Section 7.4; rho_N < rho < rho_I]
+ 60  PASS     9.98e-03   0.1113492                 11  T tends to 0 as rho falls to rho_N
+                                                     [Section 7.4; grid points with rho - rho_N <= 1e-3]
+                                                     distance to the limit 1.9e-02 at rho = 0.1123482, 1.8e-05 at rho = 0.1113492
+ 61  PASS     1.00e-02   0.1706074                 12  the hazard rate tends to the innovation rate as rho rises to rho_I: G_M / E0_M at t = 0 tends to 1
+                                                     [Section 7.4; grid points with rho_I - rho <= 1e-3]
+                                                     distance to the limit 2.5e-03 at rho = 0.1696084, 2.2e-06 at rho = 0.1706074
+ 62  PASS     1.01e+01   0.1113502                228  probability that either firm reveals before a patent (formula of Section 7.4): increases in rho
+                                                     [Section 7.4; rho_N < rho < rho_I]
+ 63  PASS     9.99e-03   0.1113492                 11  probability that either firm reveals before a patent (formula of Section 7.4): tends to 0 as rho falls to rho_N
+                                                     [Section 7.4; grid points with rho - rho_N <= 1e-3]
+                                                     distance to the limit 1.0e-02 at rho = 0.1123482, 1.0e-05 at rho = 0.1113492
+ 64  PASS     9.90e-03   0.1706074                 12  probability that either firm reveals before a patent (formula of Section 7.4): tends to 1 as rho rises to rho_I
+                                                     [Section 7.4; grid points with rho_I - rho <= 1e-3]
+                                                     distance to the limit 5.8e-02 at rho = 0.1696084, 1.0e-04 at rho = 0.1706074
+ 65  PASS     5.05e+00   0.1113502                228  probability that one given firm reveals before it patents: increases in rho
+                                                     [Section 7.4; rho_N < rho < rho_I]
+ 66  PASS     9.99e-03   0.1113492                 11  probability that one given firm reveals before it patents: tends to 0 as rho falls to rho_N
+                                                     [Section 7.4; grid points with rho - rho_N <= 1e-3]
+                                                     distance to the limit 5.1e-03 at rho = 0.1123482, 5.1e-06 at rho = 0.1113492
+ 67  PASS     6.54e-04   0.1706074                 12  probability that one given firm reveals before it patents: tends to 1 as rho rises to rho_I
+                                                     [Section 7.4; grid points with rho_I - rho <= 1e-3]
+                                                     distance to the limit 2.4e-01 at rho = 0.1696084, 9.3e-03 at rho = 0.1706074
+ 68  PASS     2.90e-06        1.44                167  D(p*) < 0
+                                                     [step (C6); 0.1706 <= rho <= 1.44]
+ 69  PASS     3.73e-08       1.455   0.2316     16842  D(p) > 0
+                                                     [step (C6); rho >= 1.455, p in [0, p*]]
+ 70  PASS     1.90e-04       1.455                 29  D(p*) changes sign exactly once, at rho_x: D(p*) / (rho - rho_x) > 0
+                                                     [step (C6); 1.44 <= rho <= 1.455]
+ 71  PASS     1.82e+00   0.1706094   0.0000       233  rest points with a positive hazard rate are sources: trace of the Jacobian > 0
+                                                     [step (C6); rho >= 0.1706, zeros of Phi in (0, 19/20)]
+ 72  PASS     7.77e-01   0.1706094   0.0000       233  rest points with a positive hazard rate are sources: determinant of the Jacobian > 0
+                                                     [step (C6); rho >= 0.1706, zeros of Phi in (0, 19/20)]
+ 73  PASS     3.68e+00    1.454804   0.2317         1  the rest point (p*, V0(p*)) with hazard rate 0 is a source: trace and determinant of the Jacobian > 0
+                                                     [step (C6); rho = rho_x, where D(p*) = 0]
+ 74  PASS     1.05e-06   0.1706094   0.0609       186  no mixing phase ends at a zero of D: the solution of (36) from the zero leaves the admissible set at a belief > 0
+                                                     [Lemma F.3(iv); step (C6); rho_I <= rho <= 1.5, zeros of D in (0, p*)]
+ 75  PASS     1.29e-02         0.5                116  expected time to patent: optional revelation < complete information
+                                                     [Section 7.4, Figure 5; 116 values of rho in [0.01, 0.5]]
+ 76  PASS     3.76e-04         0.5                116  joint profits: optional revelation > complete information
+                                                     [Section 7.4, Figure 5; 116 values of rho in [0.01, 0.5]]
+ 77  PASS     1.43e-04   0.1120143                 87  expected time to patent: optional revelation < private information
+                                                     [Section 7.4, Figure 5; rho > rho_N (for rho <= rho_N the two settings coincide)]
+ 78  PASS     8.68e-06   0.1120143                 87  joint profits: optional revelation > private information
+                                                     [Section 7.4, Figure 5; rho > rho_N (for rho <= rho_N the two settings coincide)]
+ 79  PASS     1.43e-04   0.1120143                116  the setting with the highest joint profits has the shortest expected time: its lead in expected time > 0
+                                                     [Section 7.4, Figure 5; 116 values of rho in [0.01, 0.5]]
+ 80  PASS     1.14e-06          10   0.0000    206114  neither firm has a breakthrough: e00_C > E0_S(p)
+                                                     [Section 7.4; all rho, p in [0, p*]]
+ 81  PASS     1.15e-06          10   0.0000    206114  one firm has a breakthrough, the leader: e10_C < E1_S(p)
+                                                     [Section 7.4; all rho, p in [0, p*]]
+ 82  PASS     3.45e-03          10   0.0474    206114  one firm has a breakthrough, the laggard: e01_C < E0_S(p)
+                                                     [Section 7.4; all rho, p in [0, p*]]
+ 83  PASS     3.48e-03          10   0.0474    206114  both firms have a breakthrough: e11_C > E1_S(p)
+                                                     [Section 7.4; all rho, p in [0, p*]]
+ 84  PASS     4.79e-02         0.5                116  the race is faster under private than under complete information exactly for rho below rho_c, about 0.19
+                                                     [Section 7.4; 116 values of rho in [0.01, 0.5]]
+                                                     rho_c = 0.193276; the margin is that of (E[tau_private] / E[tau_complete] - 1) / (rho - rho_c) > 0
+84 rows, 84 pass, 0 fail

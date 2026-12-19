@@ -1,0 +1,10 @@
+quantity value
+fig1_effort_before_breakthrough_at_t2 0.3175
+fig1_effort_after_breakthrough_at_t2 0.5452
+figS2_critical_belief 0.5229
+figS2_critical_effort_e1 0.5815
+figS2_slope_e0 0.3041
+fig3_deadline 1.12739787530086
+fig3_final_belief 0.042059257693018
+fig4_fig5_rho_N 0.1113
+fig4_fig5_rho_I 0.1706

@@ -1,0 +1,136 @@
+file                         column          rows     largest  tolerance                      at               paper        this package
+                                                   difference
+--------------------------------------------------------------------------------------------------------------------------------------------
+Figure S1 (complete information), rows with rho > 0
+complete_info.txt            r                999    0.00e+00      1e-12         r = 0.001001001      0.001001001001      0.001001001001
+complete_info.txt            v11              999    1.05e-15      1e-12         r = 0.122122122      0.298663017938      0.298663017938
+complete_info.txt            v10              999    1.05e-15      1e-12         r = 0.177177177      0.483140195079      0.483140195079
+complete_info.txt            v01              999    2.60e-15      1e-12        r = 0.0860860861       0.05751850225       0.05751850225
+complete_info.txt            v00              999    2.00e-15      1e-12         r = 0.034034034      0.227698079007      0.227698079007
+complete_info.txt            e11              999    9.99e-16      1e-12         r = 0.047047047      0.681336075941      0.681336075941
+complete_info.txt            e10              999    1.11e-15      1e-12         r = 0.575575576      0.661365226463      0.661365226463
+complete_info.txt            e01              999    3.03e-15      1e-12          r = 0.90990991       0.18057809867       0.18057809867
+complete_info.txt            e00              999    1.05e-15      1e-12        r = 0.0890890891      0.352940641486      0.352940641486
+  row rho = 0 (documented difference): the paper's file has e00 = 0 and v00 = 0.620580142;
+  this package gives the limit of the
+  equilibrium for rho -> 0, e00 = 0.358554476 and v00 = 0.262025667.  The other six columns of that row differ
+  by at most 0.0e+00 (tolerance 1e-12).
+
+Figures 2 and S2 (private information, rho = 0.1)
+pp01.txt                     e1              1113    3.90e-07      1e-06       p = 0.00441007991      0.479239464246      0.479239074212
+pp01.txt                     e0              1113    8.93e-08      1e-06       p = 0.00441007991      0.341309946071      0.341310035371
+pp01.txt                     p               1113    3.29e-14      1e-12                   p = 0  -3.29395798832e-14                   0
+pp01.txt                     v1              1113    3.90e-07      1e-06       p = 0.00441007991      0.520760535754      0.520760925788
+pp01.txt                     v0              1113    3.01e-07      1e-06                   p = 0      0.179971701218      0.179972002305
+pp01.txt                     y1              1113    4.17e-08      1e-06       p = 0.00441007991      0.546044126307      0.546044168039
+pp01.txt                     y1_hat          1113    9.99e-15      1e-12                   p = 0      0.422544582527      0.422544582527
+Figure 1 (private information over time, rho = 0.1)
+pp01_L.txt                   T_L              491    0.00e+00      0e+00        T_L = 46.4604755       46.4604755061       46.4604755061
+pp01_L.txt                   e1_L             491    2.22e-06      1e-05        T_L = 2.44589679      0.551876460727      0.551874237914
+pp01_L.txt                   e0_L             491    8.18e-07      1e-05        T_L = 2.36649916      0.315475849328      0.315476667458
+pp01_L.txt                   p_L              491    1.08e-05      5e-05        T_L = 2.44589679      0.381019163529      0.381008326245
+pp01_L.txt                   v1_L             491    2.22e-06      1e-05        T_L = 2.44589679      0.448123539273      0.448125762086
+pp01_L.txt                   v0_L             491    1.40e-06      1e-05        T_L = 2.44589679      0.133043580231      0.133044984972
+pp01_L.txt                   e1SS             491    0.00e+00      1e-12        T_L = 46.4604755      0.581530009953      0.581530009953
+pp01_L.txt                   e0SS             491    0.00e+00      1e-12        T_L = 46.4604755      0.304063804478      0.304063804478
+pp01_L.txt                   pSS              491    0.00e+00      1e-12        T_L = 46.4604755      0.522868638374      0.522868638374
+pp01_L.txt                   v1SS             491    0.00e+00      1e-12        T_L = 46.4604755      0.418469990047      0.418469990047
+pp01_L.txt                   v0SS             491    9.99e-16      1e-12        T_L = 46.4604755      0.114406185569      0.114406185569
+Figure 2 (one firm known to have a breakthrough, rho = 0.1)
+1p01.txt                     e1A              959    3.62e-08      1e-06     pB = 0.000765649153      0.479141943457       0.47914197967
+1p01.txt                     e1B              959    9.03e-08      1e-06        pB = 0.928284412      0.691556093567      0.691556003256
+1p01.txt                     e0B              959    1.12e-08      1e-06        pB = 0.872593658      0.264438138517      0.264438149754
+1p01.txt                     pB               959    0.00e+00      0e+00     pB = 0.000765649153   0.000765649152552   0.000765649152552
+1p01.txt                     v1A              959    3.62e-08      1e-06     pB = 0.000765649153      0.520858056543       0.52085802033
+
+Figure 3 (mixed revelation over time, rho = 0.15); the paper's numbers are typed into the figure source
+fig3_belief.txt              t                 41    5.06e-04      1e-03       p = 0.00028093117     0.0127203644031     0.0132258928788
+fig3_belief.txt              p                 41    1.29e-10      1e-09        p = 0.0420592578      0.042059257693     0.0420592578225
+fig3_hazard.txt              t                 22    5.06e-04      1e-03        t = 0.0132258929     0.0127203644031     0.0132258928788
+fig3_hazard.txt              g                 22    1.75e-10      1e-09          t = 1.12737858      0.250328080231      0.250328080056
+  after the deadline the hazard rate is 0; the figure draws it at 0.004, the file of this package has 0.
+
+Figure 4, left (deadline T), points with rho_N < rho < rho_I
+fig4_deadline.txt            T                 50    8.00e-05      2e-04              rho = 0.17        5.2452078291       5.24528780706
+  for rho <= rho_N the deadline is 0; the figure draws it at 0.04, the file of this package has 0.
+
+Figure 4, right (probability of revelation), points with rho_N < rho < rho_I
+  P_either: probability that either firm reveals before a patent (formula of Section 7.4)
+  P_one:    probability that one given firm reveals before it patents (the formula without the two factors 2)
+fig4_probability.txt         P/P_either        28    2.48e-01          -        rho = 0.16399753      0.507291712024      0.755373491899  documented difference
+fig4_probability.txt         P/P_one           28    1.94e-03      5e-03       rho = 0.170543563      0.932102169741      0.930163539553
+  The values of the printed panel agree with the column P_one to within 1.9e-03;
+  the column P_either differs from them by up to 0.25.  P_either is between 1.067 and 1.934 times the printed value.
+  All points of the panel:
+        rho      printed     P_one   P_either
+  0.124087   0.069934  0.070104   0.135254
+  0.134122   0.135684  0.136227   0.253662
+  0.141996   0.197770  0.198683   0.357303
+  0.148176   0.256603  0.257797   0.448091
+  0.153025   0.312410  0.313765   0.527548
+  0.156830   0.365307  0.366717   0.596951
+  0.159816   0.415379  0.416750   0.657413
+  0.162159   0.462689  0.463947   0.709923
+  0.163998   0.507292  0.508388   0.755373
+  0.165440   0.549251  0.550157   0.794576
+  0.166573   0.588653  0.589344   0.828267
+  0.167461   0.625571  0.626047   0.857114
+  0.168158   0.660113  0.660371   0.881721
+  0.168706   0.692368  0.692428   0.902634
+  0.169135   0.722472  0.722338   0.920342
+  0.169472   0.750549  0.750229   0.935280
+  0.169736   0.776731  0.776239   0.947838
+  0.169944   0.801163  0.800512   0.958359
+  0.170107   0.824008  0.823209   0.967144
+  0.170234   0.845450  0.844506   0.974459
+  0.170335   0.865705  0.864607   0.980534
+  0.170376   0.875508  0.874285   0.983171
+  0.170413   0.885038  0.883762   0.985570
+  0.170446   0.894495  0.893082   0.987753
+  0.170475   0.903798  0.902299   0.989740
+  0.170501   0.913173  0.911483   0.991548
+  0.170523   0.922494  0.920727   0.993193
+  0.170544   0.932102  0.930164   0.994693
+  for rho <= rho_N the probability is 0; the figure draws it at 0.005, the file of this package has 0.
+
+Figure 5 (welfare)
+ET_patent.txt                r                116    4.83e-13      1e-10         r = 0.246762069      0.246762068966      0.246762068966
+ET_patent.txt                ET_mandatory     116    2.49e-12      1e-10         r = 0.159366667       3.01063893556       3.01063893556
+ET_patent.txt                ET_privacy       116    7.14e-10      5e-09                r = 0.01       3.14123967392       3.14123967321
+ET_patent.txt                ET_voluntary     116    5.12e-04      1e-03         r = 0.169985714       2.97017238324       2.97068485565
+ET_patent.txt                ET_one_rev       116    5.36e-06      2e-05                 r = 0.5       3.00941574391       3.00941038283
+ET_patent.txt                v0_mandatory     116    8.29e-13      1e-10        r = 0.0964947368      0.181701488478      0.181701488477
+ET_patent.txt                v0_privacy       116    6.08e-11      5e-10                r = 0.01      0.251796262215      0.251796262154
+ET_patent.txt                v0_voluntary     116    6.08e-11      5e-10                r = 0.01      0.251796262215      0.251796262154
+ET_patent.txt                v0_instant       116    8.45e-13      1e-10                r = 0.01      0.251633857899      0.251633857898
+
+Single numbers typed into the figures
+figure_numbers.txt                              1    3.37e-05      5e-05  fig1_effort_before_bre              0.3175      0.317533661761
+figure_numbers.txt                              1    1.29e-05      5e-05  fig1_effort_after_brea              0.5452      0.545212878346
+figure_numbers.txt                              1    3.14e-05      5e-05   figS2_critical_belief              0.5229      0.522868638374
+figure_numbers.txt                              1    3.00e-05      5e-05  figS2_critical_effort_              0.5815      0.581530009953
+figure_numbers.txt                              1    3.62e-05      5e-05          figS2_slope_e0              0.3041      0.304063804478
+figure_numbers.txt                              1    1.93e-05      5e-05           fig3_deadline        1.1273978753       1.12737858001
+figure_numbers.txt                              1    1.29e-10      1e-09       fig3_final_belief      0.042059257693     0.0420592578225
+figure_numbers.txt                              1    4.82e-05      5e-05         fig4_fig5_rho_N              0.1113      0.111348189272
+figure_numbers.txt                              1    8.38e-06      5e-05         fig4_fig5_rho_I              0.1706      0.170608375345
+
+Data of pages of the figure file that the paper does not include
+whichEQ.txt                  r                100    0.00e+00      1e-07               r = 0.001               0.001               0.001
+whichEQ.txt                  v1A              100    3.15e-09      1e-07       r = 0.00503030303      0.592315037109      0.592315040259
+whichEQ.txt                  v1               100    3.16e-08      1e-07               r = 0.001      0.606187152331      0.606187120762
+whichEQ.txt                  v1_tilde         100    4.44e-09      1e-07               r = 0.001      0.617473742211      0.617473737775
+page14.txt                   rho               30    0.00e+00      1e-07             rho = 0.001               0.001               0.001
+page14.txt                   v1_private        30    1.70e-14      1e-07       rho = 0.062862069      0.433819124568      0.433819124568
+page14.txt                   v1_revealed       30    2.53e-08      1e-07       rho = 0.207206897      0.374566598797      0.374566573499
+mixing_field_quiver.txt      p                144    0.00e+00      2e-05                   p = 0                   0                   0
+mixing_field_quiver.txt      v0               144    0.00e+00      2e-05                   p = 0                0.12                0.12
+mixing_field_quiver.txt      pdot             144    4.25e-06      2e-05        p = 0.0218181818    -0.0532971758019    -0.0532929296577
+mixing_field_quiver.txt      v0dot            144    3.24e-07      2e-05        p = 0.0218181818    -0.0032328869013   -0.00323321051789
+mixing_field_nullclines.txt  p                 24    0.00e+00      5e-06                   p = 0                   0                   0
+mixing_field_nullclines.txt  pdot0             24    9.35e-07      5e-06        p = 0.0192175087      0.132949008954      0.132948073995
+mixing_field_nullclines.txt  v0dot0            24    8.69e-07      5e-06        p = 0.0192175087      0.128501844693      0.128502713576
+mixing_field_trajectory.txt  p               1060    0.00e+00      1e-08        p = 0.0289109285     0.0289109285396     0.0289109285396
+mixing_field_trajectory.txt  v0              1060    2.23e-09      1e-08        p = 0.0289109285      0.129726092203      0.129726089968
+
+73 comparisons, all within their tolerance
