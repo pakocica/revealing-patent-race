@@ -7,16 +7,17 @@ files to output/figures/.  The agreement of these data with the data of the
 paper's figures is reported by compare_with_paper.py.
 
     file                           figure of the paper
-    equilibrium_types.png          the three types of equilibrium (Proposition 8)
     figure1_effort_over_time.png   Figure 1, rho = 0.1
     figure2_efforts.png            Figure 2, rho = 0.1
     figure3_mixed_revelation.png   Figure 3, rho = 0.15
     figure4_deadline_probability.png   Figure 4
     figure5_welfare.png            Figure 5
+    equilibrium_types.png          not in the paper: the three types of
+                                   equilibrium (Proposition 8)
 
-The first figure has no data file: D(0) and the left-hand side of condition
-(13) are computed here on a grid of rho (a few seconds).  Zeros are drawn as
-zeros.
+The picture that is not in the paper has no data file: D(0) and the
+left-hand side of condition (13) are computed here on a grid of rho (a few
+seconds).  Zeros are drawn as zeros.
 """
 
 from pathlib import Path
@@ -265,12 +266,12 @@ def figure_5(rho_n, rho_i):
 def main():
     rho_n = number("fig4_fig5_rho_N")
     rho_i = number("fig4_fig5_rho_I")
-    equilibrium_types(rho_n, rho_i)
     figure_1()
     figure_2()
     figure_3()
     figure_4(rho_n, rho_i)
     figure_5(rho_n, rho_i)
+    equilibrium_types(rho_n, rho_i)
 
 
 if __name__ == "__main__":
